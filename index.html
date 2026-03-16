@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trading Journal">
+<meta name="theme-color" content="#0a0a0f">
+<title>Trading Journal Pro</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">📈</div>
+    <div>
+      <div class="logo-name">TJ Pro</div>
+      <div class="logo-sub">ICT · SMC · Funded</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">PRINCIPAL</div>
+    <a class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')">
+      <span class="nav-icon">⬛</span> Dashboard
+    </a>
+    <a class="nav-item" data-view="trades" onclick="navigate('trades')">
+      <span class="nav-icon">📋</span> Trades
+    </a>
+    <a class="nav-item" data-view="add" onclick="navigate('add')">
+      <span class="nav-icon">＋</span> Nouveau Trade
+    </a>
+    <div class="nav-section-label">ANALYSE</div>
+    <a class="nav-item" data-view="analytics" onclick="navigate('analytics')">
+      <span class="nav-icon">📊</span> Analytics
+    </a>
+    <a class="nav-item" data-view="calendar" onclick="navigate('calendar')">
+      <span class="nav-icon">📅</span> Calendrier
+    </a>
+    <a class="nav-item" data-view="strategy" onclick="navigate('strategy')">
+      <span class="nav-icon">🎯</span> Stratégies
+    </a>
+    <div class="nav-section-label">GESTION</div>
+    <a class="nav-item" data-view="propfirm" onclick="navigate('propfirm')">
+      <span class="nav-icon">🏆</span> PropFirm
+    </a>
+    <a class="nav-item" data-view="backtesting" onclick="navigate('backtesting')">
+      <span class="nav-icon">🔬</span> Backtesting
+    </a>
+    <a class="nav-item" data-view="journaling" onclick="navigate('journaling')">
+      <span class="nav-icon">📓</span> Journaling
+    </a>
+    <div class="nav-section-label">RESSOURCES</div>
+    <a class="nav-item" data-view="research" onclick="navigate('research')">
+      <span class="nav-icon">🔍</span> Research
+    </a>
+    <a class="nav-item" data-view="screenshots" onclick="navigate('screenshots')">
+      <span class="nav-icon">🖼</span> Analyses
+    </a>
+    <a class="nav-item" data-view="tools" onclick="navigate('tools')">
+      <span class="nav-icon">🧮</span> Outils
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="pnl-display" id="sidePnl">PnL: +0.00$</div>
+    <div class="win-rate-display" id="sideWr">WR: 0%</div>
+  </div>
+</aside>
+
+<!-- MOBILE TOPBAR -->
+<div class="mobile-topbar">
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+  <div class="mobile-logo">Trading Journal Pro</div>
+  <div class="mobile-pnl" id="mobilePnl">+0$</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="main">
+  <div id="page-content"></div>
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
